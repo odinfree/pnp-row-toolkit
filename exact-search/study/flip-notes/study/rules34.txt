@@ -1,0 +1,16 @@
+
+## kind c, add
+an3.json: flips 2304, distinct rewrite signatures 33, new vs smaller sizes 33; flips covered by signatures already seen at smaller sizes: 0 (0%); local (cost<=3) 1935 (84%), of these covered 0; top-5 signatures cover 47%
+an4.json: flips 1085, distinct rewrite signatures 151, new vs smaller sizes 133; flips covered by signatures already seen at smaller sizes: 511 (47%); local (cost<=3) 874 (81%), of these covered 511; top-5 signatures cover 47%
+
+## kind c, remove
+an3.json: flips 2304, distinct rewrite signatures 37, new vs smaller sizes 37; flips covered by signatures already seen at smaller sizes: 0 (0%); local (cost<=3) 1935 (84%), of these covered 0; top-5 signatures cover 49%
+an4.json: flips 1073, distinct rewrite signatures 166, new vs smaller sizes 145; flips covered by signatures already seen at smaller sizes: 489 (46%); local (cost<=3) 820 (76%), of these covered 489; top-5 signatures cover 38%
+
+## kind m, add
+an3.json: flips 2304, distinct rewrite signatures 29, new vs smaller sizes 29; flips covered by signatures already seen at smaller sizes: 0 (0%); local (cost<=3) 1944 (84%), of these covered 0; top-5 signatures cover 57%
+an4.json: flips 1473, distinct rewrite signatures 168, new vs smaller sizes 144; flips covered by signatures already seen at smaller sizes: 970 (66%); local (cost<=3) 1056 (72%), of these covered 874; top-5 signatures cover 48%
+
+## kind m, remove
+an3.json: flips 2304, distinct rewrite signatures 35, new vs smaller sizes 35; flips covered by signatures already seen at smaller sizes: 0 (0%); local (cost<=3) 1944 (84%), of these covered 0; top-5 signatures cover 52%
+an4.json: flips 1463, distinct rewrite signatures 178, new vs smaller sizes 152; flips covered by signatures already seen at smaller sizes: 749 (51%); local (cost<=3) 938 (64%), of these covered 634; top-5 signatures cover 34%

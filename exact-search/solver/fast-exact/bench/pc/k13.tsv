@@ -1,0 +1,3 @@
+threads	wall_s	level_nodes	levels	result
+20	74.152624589	48603785	c k=13 -> UNSAT	ONE	gcr	6x6	eae7d5343	timeout	lb=14	?	72.45	48603785
+24	68.563474338	48603785	c k=13 -> UNSAT	ONE	gcr	6x6	eae7d5343	timeout	lb=14	?	66.75	48603785

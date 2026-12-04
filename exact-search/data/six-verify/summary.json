@@ -1,0 +1,27 @@
+{
+ "5x6": {
+  "done": 5433,
+  "missing": 0,
+  "status": {
+   "settled-by-ub": 5428,
+   "settled-by-c_lb": 5
+  },
+  "certificate_failures": [],
+  "settled_fraction": 1.0,
+  "core_s_mean": 3.7582639478605886,
+  "core_s_median": 0.0,
+  "core_s_max": 494.92529821395874,
+  "core_h_total": 5.671846674646272
+ },
+ "6x6": {
+  "done": 0,
+  "missing": 37995,
+  "status": {},
+  "certificate_failures": [],
+  "settled_fraction": null,
+  "core_s_mean": null,
+  "core_s_median": null,
+  "core_s_max": null,
+  "core_h_total": 0
+ }
+}

@@ -1,0 +1,15 @@
+# id	kind	command args (exact: mode r q hex limit kstart [KMAX]; thr: mode perm limit kstart; d3: r q hex size t)
+E1	exact	gcr 5 5 1ecd567 3600 0 10
+E2	exact	gcr 5 5 1cd5567 3600 0 10
+E3	exact	gcr 5 6 34a9e647 3600 0 11
+E4	exact	gcr 6 6 eae7d5343 3600 11 11
+E5	exact	gcr 6 6 eae7d5343 3600 12 12
+T1	thr	c 0,2,1,3,4 3600 0
+T2	thr	c 1,0,3,2,4 3600 0
+T3	thr	c 1,2,0,4,3 3600 0
+T4	thr	m 0,3,4,2,1 3600 0
+T5	thr	m 3,2,1,4,0 3600 0
+D1	d3	6 6 ef679d343 19 3
+D2	d3	6 6 eb47de343 19 3
+D3	d3	6 6 d72bdc343 19 3
+D4	d3	6 6 eae7d5343 19 2
