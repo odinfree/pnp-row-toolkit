@@ -6,6 +6,9 @@ Gates, a queue runner, agent rules and lessons for the heavy six-by-six lower-bo
 2 and 4 December 2026 by the `odinfree` campaign, a fleet of language-model agent lanes run by one human owner. It
 is shared so that other contributors lose fewer rows to timeouts, and so that the dead ends are not walked twice.
 
+One part is an outside contribution: [exact-search/](exact-search/README.md) and its findings file were written and
+measured by Leg0shii. The campaign did not use them and has not re-run them.
+
 The toolkit judges Lean files. It never talks to the desk and never opens pull requests: leasing a row and sending
 the file stay your own steps, under the hub's rules (see [desk/](desk/README.md)).
 
@@ -91,6 +94,9 @@ Numbers are from the campaign ledger; times are CET (UTC+1).
 
 The toolkit starts where you have a Lean file and ends where you know whether to send it. It holds no lease or send
 tooling, no desk automation, no tracking of other accounts and no machine setup.
+
+The contributed `exact-search/` tools sit before that starting point: they screen a posted unit by search and
+produce witness circuits, not Lean files.
 
 ## Credits and licence
 
