@@ -1,0 +1,5 @@
+[build]
+# x86-64-v3 = AVX2 + BMI2 (pext/pdep required). Round 5: target-cpu=native (AVX-512, Sapphire Rapids) was equal
+# within noise (E5 29.2 s vs 29.7 s over 3 pairs), so the portable setting is used. Zen 1/2 run pext/pdep in
+# microcode (slow).
+rustflags = ["-C", "target-cpu=x86-64-v3"]

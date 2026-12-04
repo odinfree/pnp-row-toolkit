@@ -1,0 +1,13 @@
+TIGHT 000/110/110 m 3 slit 1
+TIGHT 000/110/101 m 5 slit 3
+TIGHT 100/011/111 m 5 slit 3
+TIGHT 100/010/110 m 5 slit 3
+TIGHT 100/100/011 m 5 slit 3
+TIGHT 110/110/101 m 5 slit 3
+TIGHT 100/011/011 m 5 slit 3
+TIGHT 110/101/111 m 5 slit 3
+TIGHT 110/111/111 m 3 slit 1
+TIGHT 111/111/111 m 2 slit 0
+TIGHT 100/110/011 m 7 slit 5
+TIGHT 110/101/011 m 7 slit 5
+STAT 3 3 {'ok': 36, 'fail': 0, 'tight': 12}

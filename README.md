@@ -65,6 +65,7 @@ Each directory's README has the details, the measured numbers and the failure mo
 | [agents/](agents/README.md) | heavy-lane rules, Stafettehölzli (handoff template for a fresh lane), Halbziit-Wächsel (swap a lane at half its context), Rucksackwaag (context meter), Brennholz-Buechhalter (token-burn meter) | harness |
 | [negative-results/](negative-results/README.md) | three closed hard problems and other dead routes, with measurements | notes |
 | [refutations/](refutations/README.md) | Näisäger (prove a posted unit false): method, Lean pattern, checker | method + script |
+| [exact-search/](exact-search/README.md) | exact circuit search for one-active-row-and-column tables (any-NOT and monotone minimum, checked witnesses, no Lean output), six-input SAT synthesis, and their measurements; contributed by Leg0shii | solvers + data |
 | [HISTORY.md](HISTORY.md) | the campaign's timeline and who built what, by model and lane role | history |
 
 Each file says in its header whether it ran in production as shipped here ("verbatim"), with paths turned into

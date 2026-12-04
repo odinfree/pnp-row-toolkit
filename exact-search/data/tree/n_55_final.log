@@ -1,0 +1,2 @@
+7,11,21,26,28 ok N10-excluded: 16-gate monotone + no non-read-once 10-gate NOT circuit (onemin.py, k=1,2,3, x0 unread by symmetry)
+7,11,21,25,30 ok N10-excluded: 16-gate monotone + no non-read-once 10-gate NOT circuit (onemin.py, k=1,2,3, x0/x4 unread by symmetry)

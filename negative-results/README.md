@@ -11,6 +11,7 @@ measured on; "not measured" is said where it applies.
 | [M2-noetli-spalter.md](M2-noetli-spalter.md) | Can S6-ANY lower bounds be split by NOT count (Nötli-Spalter) to ship rows? | Proven in Lean, ships nothing: all nine target rows have 12-gate free-NOT circuits, and the one-NOT part is the bulk of the work |
 | [M3-nachzeller.md](M3-nachzeller.md) | Can a sharper node rule (Läärlauf-Zeller / Nachzeller) crack the S6-ONE rows the cover prover misses? | 1.07x-1.23x fewer nodes (mean 1.13x); the rows need 1.4x-6x |
 | [OTHER-DEAD-ROUTES.md](OTHER-DEAD-ROUTES.md) | smaller levers, rules and habits that did not work | with numbers |
+| [exact-search-findings.md](exact-search-findings.md) | Which posted units can an exact search settle, and are their caps right? (contributed by Leg0shii) | 22 six-input depth/NOT-capped units and two one-NOT "find" units are false as written; SAT is 300x-10,000x slower than search on grids |
 
 The common lesson: the cost of a heavy file is the number of kernel reduction steps, about 100k search nodes times
 about 430 counted unfolds per node, paid twice on the hub (build, then replay), each time on one core. What moved

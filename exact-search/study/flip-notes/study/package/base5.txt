@@ -1,0 +1,334 @@
+# 5x5 base grids, hex, bit 5u+v = cell (u,v); canonical under row/col perms + transpose
+1f79c61	threshold t=0,1,2,3,4 c=8 m=9
+1f7ace1	threshold t=0,1,2,4,3 c=8 m=9
+1f59ca1	threshold t=0,1,3,2,4 c=9 m=9
+1f49c61	threshold t=0,1,4,3,2 c=8 m=8
+1f8bce3	threshold t=0,2,1,3,4 c=10 m=11
+1f8bd67	threshold t=0,2,1,4,3 c=10 m=11
+1f9b4e3	threshold t=0,2,3,1,4 c=10..11 m=11
+1f9bda5	threshold t=0,2,3,4,1 c=10..11 m=11
+1f9b527	threshold t=0,2,4,1,3 c=10 m=11
+1face2f	threshold t=0,3,2,1,4 c=10 m=11
+1facdeb	threshold t=0,3,2,4,1 c=10 m=11
+1f9bda7	threshold t=0,3,4,2,1 c=10..12 m=12
+1fbcded	threshold t=0,4,3,2,1 c=9 m=13
+177ad28	threshold t=1,0,2,3,4 c=11..? m=13..?
+177b568	threshold t=1,0,2,4,3 c=11..? m=13..?
+159ca0f	threshold t=1,0,3,2,4 c=10 m=13..?
+149c60f	threshold t=1,0,4,3,2 c=11..? m=13..?
+117b8e3	threshold t=1,2,0,3,4 c=11..? m=13..?
+117b967	threshold t=1,2,0,4,3 c=11 m=13..?
+137b584	threshold t=1,2,3,4,0 c=11..? m=13..?
+137b0a4	threshold t=1,2,4,3,0 c=11..? m=13..?
+138b9a7	threshold t=1,3,0,4,2 c=11..? m=13..?
+137b586	threshold t=1,3,2,4,0 c=10..? m=13..?
+137b0e5	threshold t=1,3,4,2,0 c=10..? m=13..?
+149c5ee	threshold t=1,4,0,3,2 c=10..? m=13..?
+149bdab	threshold t=1,4,3,0,2 c=10..? m=13..?
+107ace5	threshold t=2,1,0,3,4 c=10..? m=12..?
+11728e5	threshold t=2,1,3,0,4 c=10..? m=12..?
+1173147	threshold t=2,1,4,0,3 c=10..? m=12..?
+1373587	threshold t=2,3,0,4,1 c=10..? m=13..?
+136b0e2	threshold t=2,3,1,4,0 c=10..? m=12..?
+1171cc2	threshold t=2,3,4,1,0 c=10..12 m=12
+1172ce6	threshold t=2,4,1,0,3 c=10..? m=12..?
+828c20	random twin-free
+f52507	random twin-free
+114a0e3	random twin-free
+f49cc3	random twin-free
+128bce1	random twin-free
+136a4e2	random twin-free
+1f49ca3	random twin-free
+149bd65	random twin-free
+136a8c5	random twin-free
+1159ca3	random twin-free
+159b98b	random twin-free
+11724e2	random twin-free
+930820	random twin-free
+13734e5	random twin-free
+f49861	random twin-free
+1373585	random twin-free
+1171862	random twin-free
+1049c83	random twin-free
+159bd43	random twin-free
+128ace5	random twin-free
+177b566	random twin-free
+939841	random twin-free
+159bd66	random twin-free
+128bca3	random twin-free
+128b4e3	random twin-free
+1149c62	random twin-free
+1149861	random twin-free
+117a0e3	random twin-free
+138bca3	random twin-free
+b39483	random twin-free
+b49ca1	random twin-free
+138b547	random twin-free
+b49cc1	random twin-free
+117a4c2	random twin-free
+f29062	random twin-free
+1171c82	random twin-free
+137a4e1	random twin-free
+a4a0e1	random twin-free
+128b9a5	random twin-free
+b41ca4	random twin-free
+d59c83	random twin-free
+1f8a4e3	random twin-free
+137a4e2	random twin-free
+159bd21	random twin-free
+128bca1	random twin-free
+117a8e4	random twin-free
+1159cc1	random twin-free
+136a907	random twin-free
+1151c83	random twin-free
+1facde3	random twin-free
+1049861	random twin-free
+128b4e5	random twin-free
+136b0e4	random twin-free
+11628e6	random twin-free
+136a4c3	random twin-free
+1379c61	random twin-free
+1151c41	random twin-free
+136a927	random twin-free
+136b0c2	random twin-free
+159bc62	random twin-free
+1149cc3	random twin-free
+1179883	random twin-free
+117a8e1	random twin-free
+1179c83	random twin-free
+128b526	random twin-free
+117b8c2	random twin-free
+f59c41	random twin-free
+1171c61	random twin-free
+11524e2	random twin-free
+128b4e1	random twin-free
+b39461	random twin-free
+1369ca3	random twin-free
+930c20	random twin-free
+1f49461	random twin-free
+1172ce4	random twin-free
+149b566	random twin-free
+1159c61	random twin-free
+117a927	random twin-free
+1151ca1	random twin-free
+f39461	random twin-free
+f41462	random twin-free
+159bd46	random twin-free
+117ace6	random twin-free
+177b56a	random twin-free
+177ad23	random twin-free
+1379ca4	random twin-free
+117a8e5	random twin-free
+159bd65	random twin-free
+11724e3	random twin-free
+11728e3	random twin-free
+939861	random twin-free
+1f9b567	random twin-free
+1171c41	random twin-free
+1149ca3	random twin-free
+1acddeb	random twin-free
+1159cc2	random twin-free
+941cc3	random twin-free
+14945ab	random twin-free
+177acc5	random twin-free
+1fcddeb	random twin-free
+19bbd47	random twin-free
+137b4c3	random twin-free
+117a8e3	random twin-free
+136a4c5	random twin-free
+159ca2f	random twin-free
+d59cc2	random twin-free
+137a4e6	random twin-free
+1171c62	random twin-free
+1362ce5	random twin-free
+11728e4	random twin-free
+159bce2	random twin-free
+128bda7	random twin-free
+11524e6	random twin-free
+136ace6	random twin-free
+137a4a4	random twin-free
+1f7a4e3	random twin-free
+19bc5eb	random twin-free
+a49ca2	random twin-free
+1179ca3	random twin-free
+11520e3	random twin-free
+136b0c3	random twin-free
+149bce5	random twin-free
+a4a0e5	random twin-free
+931041	random twin-free
+1049c62	random twin-free
+d5a8e6	random twin-free
+19b45eb	random twin-free
+f398a3	random twin-free
+136a8c4	random twin-free
+128bca2	random twin-free
+137b4c1	random twin-free
+a49c61	random twin-free
+136b146	random twin-free
+159c9eb	random twin-free
+11524e4	random twin-free
+1369461	random twin-free
+1149cc2	random twin-free
+939882	random twin-free
+1171ca3	random twin-free
+b39441	random twin-free
+137a4a3	random twin-free
+136b147	random twin-free
+179bdaa	random twin-free
+928c41	random twin-free
+128a927	random twin-free
+19acde3	random twin-free
+149b567	random twin-free
+178bd61	random twin-free
+128c1e5	random twin-free
+1379481	random twin-free
+1159cc4	random twin-free
+159c5e1	random twin-free
+137b125	random twin-free
+114a0e2	random twin-free
+941cc2	random twin-free
+137b4c5	random twin-free
+149b9a5	random twin-free
+c59cc5	random twin-free
+1172927	random twin-free
+c59ca0	random twin-free
+b49ca3	random twin-free
+f49841	random twin-free
+117a907	random twin-free
+137ace5	random twin-free
+b39440	random twin-free
+1059ca3	random twin-free
+159bce3	random twin-free
+19bbdca	random twin-free
+137b4e2	random twin-free
+938c41	random twin-free
+f28c41	random twin-free
+159bd6a	random twin-free
+1f8ace3	random twin-free
+19b526f	random twin-free
+1171cc3	random twin-free
+f49cc2	random twin-free
+931060	random twin-free
+177b561	random twin-free
+c59ca3	random twin-free
+138bd87	random twin-free
+1179c61	random twin-free
+13734a4	random twin-free
+115a8e6	random twin-free
+159b965	random twin-free
+138b985	random twin-free
+138bce3	random twin-free
+b38c20	random twin-free
+114a0c3	random twin-free
+a49ca4	random twin-free
+13798a3	random twin-free
+a49ca1	random twin-free
+149b565	random twin-free
+128b4c3	random twin-free
+177a4c3	random twin-free
+1149462	random twin-free
+1f5a4e5	random twin-free
+136a4a3	random twin-free
+1369841	random twin-free
+13945e5	random twin-free
+939060	random twin-free
+137b0e1	random twin-free
+159b566	random twin-free
+137b527	random twin-free
+f59c61	random twin-free
+b41cc5	random twin-free
+1379441	random twin-free
+159bd67	random twin-free
+159c9ea	random twin-free
+938c20	random twin-free
+1059ca2	random twin-free
+159bca3	random twin-free
+177b563	random twin-free
+137b546	random twin-free
+137a4a1	random twin-free
+c59c81	random twin-free
+149b9a3	random twin-free
+1171462	random twin-free
+f49462	random twin-free
+138bda5	random twin-free
+a49ca3	random twin-free
+d59cc3	random twin-free
+136a8e6	random twin-free
+137b0a1	random twin-free
+137b526	random twin-free
+c59c41	random twin-free
+128bce5	random twin-free
+11520e1	random twin-free
+18acdeb	random twin-free
+15a4e4f	random twin-free
+19bbdcb	random twin-free
+14945eb	random twin-free
+138bd47	random twin-free
+820c20	random twin-free
+b41ca1	random twin-free
+159c9e3	random twin-free
+a49c81	random twin-free
+f59ca1	random twin-free
+13698a3	random twin-free
+149c5e6	random twin-free
+1369c41	random twin-free
+136a4c2	random twin-free
+137b0c5	random twin-free
+11524c5	random twin-free
+941c62	random twin-free
+939062	random twin-free
+f524e5	random twin-free
+11520e2	random twin-free
+19bbd65	random twin-free
+1f9bca3	random twin-free
+128b4e2	random twin-free
+137b4c2	random twin-free
+177aca3	random twin-free
+136a4e1	random twin-free
+117ace4	random twin-free
+137b587	random twin-free
+105a4e5	random twin-free
+f4a0e2	random twin-free
+1bbbda5	random twin-free
+179bda7	random twin-free
+178bd66	random twin-free
+1379ca3	random twin-free
+f4a0e3	random twin-free
+137b585	random twin-free
+159bd63	random twin-free
+1159c81	random twin-free
+178bd69	random twin-free
+138b925	random twin-free
+116ace3	random twin-free
+128b547	random twin-free
+b49cc5	random twin-free
+18a4dcd	random twin-free
+177ad21	random twin-free
+136a8e3	random twin-free
+f59ca4	random twin-free
+1159cc5	random twin-free
+128b9a7	random twin-free
+1369cc2	random twin-free
+d59cc1	random twin-free
+159c9ee	random twin-free
+128b4a3	random twin-free
+117b8e2	random twin-free
+137b525	random twin-free
+136a8e2	random twin-free
+137b9a4	random twin-free
+c59ca4	random twin-free
+1359c41	random twin-free
+177ace5	random twin-free
+137b4e3	random twin-free
+117a8e2	random twin-free
+1179462	random twin-free
+138bda7	random twin-free
+159c5e7	random twin-free
+b49ca2	random twin-free
+136b167	random twin-free
+11720e3	random twin-free
+1379ca1	random twin-free
+18bc5eb	random twin-free
+1f59c61	random twin-free
+18ace4f	random twin-free
+931061	random twin-free

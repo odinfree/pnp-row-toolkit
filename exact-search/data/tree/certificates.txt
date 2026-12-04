@@ -1,0 +1,385 @@
+# Certificates for the cores of ONE-REUSE.md
+# core rows are written row by row, last row = unread row e, last column = unread column f
+# kind dir : monotone circuit for the core G itself, at most 2(r+c)-6 gates
+# kind hook: hooked circuit Psi over x, y, p, T, at most 2(r+c)-2 gates
+
+H1a hook core 00/10/11  NOT circuit {!(W|x)|(W&y)} W=x  gates 8 bound 8
+  g0=AND(x1,y0); g1=OR(x1,p); g2=OR(p,g0); g3=AND(y1,g2); g4=OR(y0,g3); g5=AND(g1,g4); g6=OR(T,g5); g7=OR(x2,g6)
+
+H1a hook core 011/001  NOT circuit {!(W|y)|(W&x)} W=y  gates 8 bound 8
+  g0=OR(x0,x1); g1=OR(x0,y1); g2=AND(x0,y1); g3=AND(g1,g2); g4=AND(p,g0); g5=OR(y2,T); g6=OR(g3,g5); g7=OR(g4,g6)
+
+H1a dir core 000/010/011  NOT circuit {!(W|z)|(W&y)} W=x  gates 6 bound 6
+  g0=OR(x2,y0); g1=OR(y1,g0); g2=AND(y2,g1); g3=OR(y1,g2); g4=OR(x1,g0); g5=AND(g3,g4)
+
+H1a hook core 000/010/011  NOT circuit {!(W|z)|(W&y)} W=x  gates 10 bound 10
+  g0=OR(y1,p); g1=OR(x2,y1); g2=OR(T,g1); g3=OR(x2,p); g4=AND(y2,g0); g5=OR(y2,g0); g6=OR(g2,g4); g7=AND(g5,g6); g8=OR(x1,g3); g9=AND(g7,g8)
+
+H1a dir core 000/011/001  NOT circuit {!(W|z)|(W&x)} W=y  gates 6 bound 6
+  g0=OR(y1,y2); g1=OR(y1,g0); g2=AND(x2,y2); g3=OR(g1,g2); g4=OR(x1,g2); g5=AND(g3,g4)
+
+H1a hook core 000/011/001  NOT circuit {!(W|z)|(W&x)} W=y  gates 10 bound 10
+  g0=OR(x1,x2); g1=OR(y2,T); g2=AND(x1,y1); g3=OR(y2,g0); g4=OR(T,g2); g5=AND(g1,g3); g6=AND(g0,g5); g7=AND(p,g3); g8=OR(g6,g7); g9=OR(g4,g8)
+
+H1a dir core 010/110/111  NOT circuit {!(W|x)|((W&y)|y)} W=x  gates 6 bound 6
+  g0=OR(x1,x2); g1=OR(y0,y1); g2=AND(g0,g1); g3=AND(g0,g2); g4=OR(x2,y1); g5=OR(g3,g4)
+
+H1a hook core 010/110/111  NOT circuit {!(W|x)|((W&y)|y)} W=x  gates 10 bound 10
+  g0=AND(x1,y0); g1=AND(y0,p); g2=OR(x2,y1); g3=OR(x2,p); g4=OR(p,g3); g5=OR(y2,T); g6=AND(g4,g5); g7=OR(g0,g2); g8=OR(g1,g7); g9=OR(g6,g8)
+
+H1a dir core 011/111/001  NOT circuit {!(W|y)|((W&x)|x)} W=y  gates 6 bound 6
+  g0=AND(x0,y1); g1=OR(y2,g0); g2=OR(x1,g1); g3=OR(g1,g2); g4=OR(g0,g1); g5=OR(g3,g4)
+
+H1a hook core 011/111/001  NOT circuit {!(W|y)|((W&x)|x)} W=y  gates 10 bound 10
+  g0=AND(x0,y1); g1=OR(y2,g0); g2=OR(x0,x1); g3=OR(x0,x1); g4=OR(x2,g2); g5=OR(x1,p); g6=OR(T,g3); g7=OR(g4,g6); g8=AND(g5,g7); g9=OR(g1,g8)
+
+H1a dir core 000/010/111/011  NOT circuit {!(W|z)|((W&y)|x)} W=x  gates 8 bound 8
+  g0=OR(x0,y2); g1=OR(x2,y1); g2=OR(g0,g1); g3=AND(x3,g2); g4=AND(g1,g2); g5=OR(x1,x2); g6=AND(g4,g5); g7=OR(g3,g6)
+
+H1a hook core 000/010/111/011  NOT circuit {!(W|z)|((W&y)|x)} W=x  gates 12 bound 12
+  g0=AND(y1,p); g1=OR(x3,y2); g2=AND(p,g1); g3=OR(g0,g1); g4=OR(x1,g3); g5=AND(y1,g4); g6=AND(y2,g1); g7=OR(x2,g5); g8=AND(x3,g6); g9=OR(T,g2); g10=OR(g8,g9); g11=OR(g7,g10)
+
+H1a dir core 000/011/111/001  NOT circuit {!(W|z)|((W&x)|x)} W=y  gates 8 bound 8
+  g0=OR(y1,y2); g1=AND(x2,y0); g2=AND(x1,g0); g3=OR(x1,y2); g4=OR(x3,g2); g5=AND(g3,g4); g6=OR(x2,g1); g7=OR(g5,g6)
+
+H1a hook core 000/011/111/001  NOT circuit {!(W|z)|((W&x)|x)} W=y  gates 12 bound 12
+  g0=AND(y2,p); g1=OR(x3,T); g2=OR(x0,y1); g3=OR(x2,g0); g4=OR(p,g3); g5=OR(x1,g1); g6=OR(x1,y2); g7=OR(g3,g5); g8=OR(y2,g2); g9=AND(g6,g8); g10=OR(g4,g9); g11=AND(g7,g10)
+
+H1a dir core 0010/0110/0111  NOT circuit {!(W|z)|((W&y)|y)} W=x  gates 8 bound 8
+  g0=OR(x0,x1); g1=OR(y1,g0); g2=OR(y2,g1); g3=AND(x1,y1); g4=OR(y3,g2); g5=OR(x2,g3); g6=OR(y2,g5); g7=AND(g4,g6)
+
+H1a hook core 0010/0110/0111  NOT circuit {!(W|z)|((W&y)|y)} W=x  gates 12 bound 12
+  g0=OR(y0,y1); g1=AND(x2,g0); g2=AND(y1,g1); g3=OR(x2,y1); g4=OR(p,g3); g5=OR(y2,T); g6=OR(x1,p); g7=AND(g3,g6); g8=AND(y3,g4); g9=OR(g7,g8); g10=OR(g5,g9); g11=OR(g2,g10)
+
+H1a dir core 0010/0111/0011  NOT circuit {!(W|z)|((W&x)|y)} W=y  gates 8 bound 8
+  g0=AND(x1,y3); g1=AND(x1,y1); g2=AND(x2,y3); g3=AND(y3,g2); g4=OR(y2,g3); g5=OR(g0,g1); g6=OR(y2,g4); g7=OR(g5,g6)
+
+H1a hook core 0010/0111/0011  NOT circuit {!(W|z)|((W&x)|y)} W=y  gates 12 bound 12
+  g0=AND(x2,y3); g1=AND(x2,p); g2=OR(y2,g0); g3=OR(g1,g2); g4=AND(x1,y1); g5=OR(T,g4); g6=OR(y3,g5); g7=OR(x1,p); g8=AND(x1,p); g9=OR(g6,g8); g10=AND(g7,g9); g11=OR(g3,g10)
+
+H1a dir core 0000/0010/0111/0011  NOT circuit {!(W|z)|(W&z)} W=z  gates 10 bound 10
+  g0=AND(x2,y1); g1=OR(y3,g0); g2=OR(y0,g0); g3=OR(x2,x3); g4=AND(g1,g3); g5=OR(g2,g3); g6=OR(x1,g5); g7=OR(y3,g6); g8=OR(y2,g4); g9=AND(g7,g8)
+
+H1a hook core 0000/0010/0111/0011  NOT circuit {!(W|z)|(W&z)} W=z  gates 14 bound 14
+  g0=OR(y2,y3); g1=AND(x2,y1); g2=OR(x2,x3); g3=OR(p,g2); g4=OR(T,g1); g5=AND(g0,g3); g6=OR(x1,y3); g7=AND(p,g2); g8=AND(y2,g6); g9=AND(T,g6); g10=OR(g8,g9); g11=OR(g5,g7); g12=OR(g10,g11); g13=OR(g4,g12)
+
+H1a dir core 0010/0110/1111/0111  NOT circuit {!(W|z)|((W&y)|z)} W=x  gates 10 bound 10
+  g0=OR(x1,y3); g1=OR(x2,y2); g2=OR(x2,y1); g3=AND(y1,g2); g4=OR(x3,g2); g5=OR(g3,g4); g6=AND(x3,y1); g7=AND(g0,g5); g8=OR(g1,g7); g9=OR(g6,g8)
+
+H1a hook core 0010/0110/1111/0111  NOT circuit {!(W|z)|((W&y)|z)} W=x  gates 14 bound 14
+  g0=OR(x3,y2); g1=OR(y3,p); g2=OR(p,g0); g3=OR(y2,g1); g4=AND(g2,g3); g5=OR(x1,p); g6=OR(y3,g0); g7=OR(x2,g5); g8=OR(g6,g7); g9=OR(x2,T); g10=AND(g4,g6); g11=OR(y1,g10); g12=OR(g9,g11); g13=AND(g8,g12)
+
+H1a dir core 0010/0111/1111/0011  NOT circuit {!(W|z)|((W&x)|z)} W=y  gates 10 bound 10
+  g0=OR(y2,y3); g1=OR(x3,y1); g2=OR(y2,g1); g3=AND(g0,g2); g4=OR(x1,x2); g5=OR(g0,g1); g6=OR(g3,g4); g7=OR(g4,g6); g8=OR(x2,g5); g9=AND(g7,g8)
+
+H1a hook core 0010/0111/1111/0011  NOT circuit {!(W|z)|((W&x)|z)} W=y  gates 14 bound 14
+  g0=OR(x2,y2); g1=OR(x1,p); g2=OR(g0,g1); g3=OR(x1,x3); g4=OR(y1,p); g5=OR(g0,g3); g6=OR(T,g5); g7=OR(y3,g6); g8=AND(g2,g4); g9=OR(y3,g0); g10=AND(g5,g9); g11=OR(g3,g7); g12=OR(g8,g10); g13=AND(g11,g12)
+
+H1a dir core 0000/0010/0111/1111/0011  NOT circuit {!(W|z)|((W&z)|x)} W=z  gates 12 bound 12
+  g0=OR(y2,y3); g1=AND(x1,y2); g2=OR(x4,g1); g3=OR(x3,g2); g4=OR(x3,g0); g5=AND(g3,g4); g6=OR(x2,g5); g7=OR(g2,g6); g8=OR(y1,g4); g9=AND(g6,g7); g10=AND(g8,g9); g11=AND(g8,g10)
+
+H1a hook core 0000/0010/0111/1111/0011  NOT circuit {!(W|z)|((W&z)|x)} W=z  gates 16 bound 16
+  g0=OR(x2,p); g1=OR(y3,T); g2=AND(x2,y1); g3=OR(x3,y1); g4=OR(x1,x4); g5=OR(x2,x4); g6=OR(g0,g3); g7=OR(g1,g2); g8=AND(p,g5); g9=OR(x4,g0); g10=AND(g7,g9); g11=OR(x3,y2); g12=OR(g4,g6); g13=AND(g11,g12); g14=OR(g10,g13); g15=OR(g8,g14)
+
+H1a dir core 00010/00110/01111/00111  NOT circuit {!(W|z)|((W&z)|y)} W=z  gates 12 bound 12
+  g0=OR(x1,y2); g1=OR(x1,x3); g2=AND(g0,g1); g3=OR(x2,y3); g4=OR(x3,y2); g5=OR(y4,g2); g6=OR(y1,g5); g7=AND(x2,g6); g8=OR(g3,g5); g9=OR(y3,g7); g10=AND(g4,g8); g11=OR(g9,g10)
+
+H1a hook core 00010/00110/01111/00111  NOT circuit {!(W|z)|((W&z)|y)} W=z  gates 16 bound 16
+  g0=OR(y2,T); g1=OR(x3,y3); g2=OR(y2,y3); g3=OR(y4,g0); g4=OR(x2,g1); g5=AND(x2,y1); g6=OR(x1,p); g7=AND(g3,g6); g8=OR(p,g2); g9=OR(g5,g8); g10=AND(g4,g9); g11=AND(g9,g10); g12=AND(y4,g4); g13=OR(g11,g12); g14=AND(g7,g8); g15=OR(g13,g14)
+
+H1a dir core 00010/00110/01111/11111/00111  NOT circuit {!(W|z)|((W&z)|z)} W=z  gates 14 bound 14
+  g0=OR(x3,y1); g1=OR(y0,y2); g2=OR(x4,g1); g3=OR(y2,y4); g4=AND(x2,g0); g5=OR(x3,g4); g6=OR(x1,x4); g7=OR(x2,y1); g8=AND(g3,g6); g9=AND(g3,g7); g10=OR(y3,g5); g11=AND(g2,g8); g12=OR(g10,g11); g13=OR(g9,g12)
+
+H1a hook core 00010/00110/01111/11111/00111  NOT circuit {!(W|z)|((W&z)|z)} W=z  gates 18 bound 18
+  g0=OR(x2,p); g1=OR(x4,g0); g2=OR(x4,y2); g3=OR(x3,y3); g4=OR(y2,y4); g5=OR(p,g2); g6=OR(x1,p); g7=OR(y1,g5); g8=AND(g2,g6); g9=OR(T,g4); g10=OR(g8,g9); g11=OR(g3,g8); g12=AND(x2,g7); g13=OR(g10,g11); g14=OR(g12,g13); g15=OR(g1,g3); g16=OR(g8,g15); g17=AND(g14,g16)
+
+H1b dir core 000/010/100  NOT circuit {(!(W|x)&y)|(W&y)} W=x  gates 6 bound 6
+  g0=OR(x1,y2); g1=OR(x1,y1); g2=AND(g0,g1); g3=AND(x2,y0); g4=AND(y1,g2); g5=OR(g3,g4)
+
+H1b dir core 000/010/110  NOT circuit {!((W&x)|x)&(W|y)} W=y  gates 6 bound 6
+  g0=OR(y0,y2); g1=OR(x1,g0); g2=AND(x2,y0); g3=OR(y1,g2); g4=OR(x2,g1); g5=AND(g3,g4)
+
+H1b dir core 000/011/010  NOT circuit {!((W&y)|x)&(W|y)} W=x  gates 6 bound 6
+  g0=AND(x2,y1); g1=AND(x1,y2); g2=OR(y1,g1); g3=OR(x1,g0); g4=OR(g0,g2); g5=AND(g3,g4)
+
+H1b dir core 001/010/000  NOT circuit {(!(W|y)&x)|(W&x)} W=y  gates 6 bound 6
+  g0=OR(y0,y2); g1=AND(x1,y1); g2=OR(x0,y0); g3=AND(g0,g2); g4=AND(y2,g3); g5=OR(g1,g4)
+
+H1b dir core 001/011/000  NOT circuit {!((W&y)|y)&(W|x)} W=x  gates 6 bound 6
+  g0=AND(x1,y1); g1=OR(y2,g0); g2=OR(x0,x1); g3=OR(x0,y1); g4=OR(g2,g3); g5=AND(g1,g4)
+
+H1b dir core 010/110/000  NOT circuit {((!W&y)|y)&(W|x)} W=x  gates 6 bound 6
+  g0=OR(x0,x1); g1=AND(x1,g0); g2=AND(y0,g1); g3=OR(g0,g2); g4=AND(y1,g3); g5=OR(g2,g4)
+
+H1b dir core 010/110/100  NOT circuit {(!W&y)|((W|x)&y)} W=x  gates 6 bound 6
+  g0=AND(x2,y0); g1=AND(x0,y1); g2=OR(y0,y1); g3=AND(x1,g2); g4=OR(g1,g3); g5=OR(g0,g4)
+
+H1b dir core 010/111/100  NOT circuit {(!W&z)|(W&y)} W=x  gates 6 bound 6
+  g0=AND(x2,y0); g1=AND(x0,y1); g2=AND(x0,x1); g3=OR(g1,g2); g4=OR(g0,g3); g5=OR(x1,g4)
+
+H1b dir core 010/111/110  NOT circuit {!(W&x)&(W|z)} W=y  gates 6 bound 6
+  g0=OR(x0,y1); g1=AND(x2,y0); g2=OR(x1,y1); g3=OR(g1,g2); g4=AND(x1,g0); g5=OR(g3,g4)
+
+H1b dir core 011/110/000  NOT circuit {(!W&x)|((W|y)&x)} W=y  gates 6 bound 6
+  g0=OR(y0,y1); g1=OR(x1,y2); g2=OR(y1,g1); g3=AND(x1,g0); g4=OR(x0,g3); g5=AND(g2,g4)
+
+H1b dir core 011/110/010  NOT circuit {(!W&z)|(W&x)} W=y  gates 6 bound 6
+  g0=OR(x2,y0); g1=AND(x1,g0); g2=OR(y1,g1); g3=AND(x0,y2); g4=OR(y1,g2); g5=OR(g3,g4)
+
+H1b dir core 011/111/010  NOT circuit {!(W&y)&(W|z)} W=x  gates 6 bound 6
+  g0=OR(x0,x1); g1=OR(x0,g0); g2=AND(y2,g1); g3=OR(y1,g2); g4=AND(x1,g0); g5=OR(g3,g4)
+
+H1b dir core 000/010/110/100  NOT circuit {(!(W|x)&y)|((W|x)&y)} W=x  gates 8 bound 8
+  g0=OR(x2,x3); g1=AND(y0,g0); g2=OR(x1,x2); g3=AND(y1,g2); g4=AND(g0,g1); g5=OR(g1,g3); g6=AND(g2,g5); g7=OR(g4,g6)
+
+H1b dir core 000/010/111/100  NOT circuit {(!(W|x)&z)|(W&y)} W=x  gates 8 bound 8
+  g0=AND(x3,y0); g1=AND(x1,y1); g2=OR(y1,g0); g3=AND(g0,g2); g4=OR(x2,g1); g5=OR(g3,g4); g6=AND(g0,g4); g7=OR(g5,g6)
+
+H1b dir core 000/010/111/110  NOT circuit {!((W&x)|x)&(W|z)} W=y  gates 8 bound 8
+  g0=AND(x1,y1); g1=OR(y2,g0); g2=OR(x2,x3); g3=OR(g0,g2); g4=OR(x2,y0); g5=OR(g1,g3); g6=OR(y1,g4); g7=AND(g5,g6)
+
+H1b dir core 000/011/110/010  NOT circuit {(!(W|x)&z)|(W&x)} W=y  gates 8 bound 8
+  g0=AND(x2,y0); g1=OR(x1,g0); g2=OR(x2,x3); g3=AND(y2,g1); g4=OR(y1,g3); g5=OR(g0,g4); g6=OR(g1,g2); g7=AND(g5,g6)
+
+H1b dir core 000/011/111/010  NOT circuit {!((W&y)|x)&(W|z)} W=x  gates 8 bound 8
+  g0=OR(x1,x2); g1=OR(x0,x2); g2=OR(x1,x3); g3=OR(y1,g1); g4=AND(g2,g3); g5=AND(y2,g0); g6=OR(x2,g4); g7=OR(g5,g6)
+
+H1b dir core 0010/0111/0100  NOT circuit {(!(W|y)&z)|(W&y)} W=x  gates 8 bound 8
+  g0=AND(x0,y2); g1=OR(y0,y1); g2=AND(x2,g1); g3=OR(y2,y3); g4=OR(g0,g2); g5=OR(x1,g4); g6=OR(y1,g3); g7=AND(g5,g6)
+
+H1b dir core 0010/0111/0110  NOT circuit {!((W&x)|y)&(W|z)} W=y  gates 8 bound 8
+  g0=AND(x0,y1); g1=AND(x2,y1); g2=OR(y2,g1); g3=OR(y1,y3); g4=AND(x1,g3); g5=OR(g2,g4); g6=AND(x2,g0); g7=OR(g5,g6)
+
+H1b dir core 0011/0110/0000  NOT circuit {(!(W|y)&x)|((W|y)&x)} W=y  gates 8 bound 8
+  g0=OR(x0,y1); g1=AND(x1,y2); g2=OR(x1,y2); g3=OR(y3,g2); g4=AND(g0,g3); g5=OR(x1,g4); g6=AND(g1,g5); g7=OR(g4,g6)
+
+H1b dir core 0011/0110/0010  NOT circuit {(!(W|y)&z)|(W&x)} W=y  gates 8 bound 8
+  g0=OR(y1,y2); g1=AND(x1,g0); g2=OR(y2,y3); g3=AND(x0,g2); g4=AND(g0,g2); g5=AND(g2,g3); g6=OR(g1,g4); g7=OR(g5,g6)
+
+H1b dir core 0011/0111/0010  NOT circuit {!((W&y)|y)&(W|z)} W=x  gates 8 bound 8
+  g0=OR(x0,x1); g1=AND(x1,y1); g2=AND(y2,g1); g3=OR(y2,y3); g4=AND(g0,g3); g5=OR(g2,g4); g6=OR(g1,g5); g7=OR(y2,g6)
+
+H1b dir core 010/110/111/100  NOT circuit {(!W&z)|((W|x)&y)} W=x  gates 8 bound 8
+  g0=OR(x3,y1); g1=OR(x0,y0); g2=OR(x1,g0); g3=AND(g1,g2); g4=AND(y1,g2); g5=AND(x1,g4); g6=OR(x2,g5); g7=OR(g3,g6)
+
+H1b dir core 0111/1110/0010  NOT circuit {(!W&z)|((W|y)&x)} W=y  gates 8 bound 8
+  g0=OR(y0,y1); g1=AND(x1,g0); g2=OR(x0,g0); g3=AND(x0,y1); g4=OR(y2,g1); g5=OR(g3,g4); g6=AND(y3,g2); g7=OR(g5,g6)
+
+H1b dir core 000/010/110/111/100  NOT circuit {(!(W|x)&z)|((W|x)&y)} W=x  gates 10 bound 10
+  g0=OR(y0,y1); g1=OR(y2,g0); g2=OR(x1,y0); g3=AND(x2,g0); g4=OR(x4,y1); g5=AND(g2,g4); g6=OR(g1,g2); g7=AND(x3,g6); g8=OR(g5,g7); g9=OR(g3,g8)
+
+H1b dir core 0000/0010/0111/0100  NOT circuit {(!(W|z)&z)|(W&y)} W=x  gates 10 bound 10
+  g0=OR(x1,y1); g1=OR(x2,y2); g2=AND(x2,g1); g3=OR(y3,g0); g4=AND(g1,g3); g5=OR(x0,y1); g6=AND(x3,g5); g7=AND(y2,g2); g8=OR(g4,g6); g9=OR(g7,g8)
+
+H1b dir core 0000/0010/0111/0110  NOT circuit {!((W&x)|z)&(W|z)} W=y  gates 10 bound 10
+  g0=OR(y1,y2); g1=OR(x0,g0); g2=OR(y0,g1); g3=OR(y3,g1); g4=OR(x2,g2); g5=AND(g3,g4); g6=AND(x1,y2); g7=OR(x2,x3); g8=OR(g6,g7); g9=AND(g5,g8)
+
+H1b dir core 0000/0011/0110/0010  NOT circuit {(!(W|z)&z)|(W&x)} W=y  gates 10 bound 10
+  g0=OR(x1,y1); g1=OR(x2,x3); g2=OR(y2,g0); g3=AND(y2,g1); g4=OR(y3,g3); g5=OR(x2,y2); g6=AND(g0,g2); g7=AND(g5,g6); g8=OR(g4,g7); g9=AND(g2,g8)
+
+H1b dir core 0000/0011/0111/0010  NOT circuit {!((W&y)|z)&(W|z)} W=x  gates 10 bound 10
+  g0=OR(x1,x2); g1=OR(x3,g0); g2=OR(y2,g0); g3=OR(y1,y2); g4=OR(x2,y3); g5=AND(y3,g2); g6=OR(y2,g4); g7=OR(g3,g5); g8=AND(g1,g7); g9=AND(g6,g8)
+
+H1b dir core 0000/0111/1110/0010  NOT circuit {(!(W|x)&z)|((W|y)&x)} W=y  gates 10 bound 10
+  g0=OR(x0,y2); g1=OR(y1,g0); g2=OR(y0,g1); g3=OR(y3,g1); g4=AND(g0,g3); g5=AND(x3,g4); g6=AND(x2,g2); g7=OR(g5,g6); g8=AND(x1,g3); g9=OR(g7,g8)
+
+H1b dir core 0010/0110/0111/0100  NOT circuit {(!(W|y)&z)|((W|x)&y)} W=x  gates 10 bound 10
+  g0=AND(x2,y3); g1=OR(x1,x2); g2=OR(x0,g0); g3=AND(y2,g1); g4=OR(y1,g3); g5=OR(x2,x3); g6=OR(g2,g4); g7=OR(y2,g1); g8=OR(g5,g7); g9=AND(g6,g8)
+
+H1b dir core 0010/0111/1100/0100  NOT circuit {(!W&z)|(W&z)} W=z  gates 10 bound 10
+  g0=OR(x1,y0); g1=OR(x2,y2); g2=OR(y2,g1); g3=OR(x1,x3); g4=OR(y3,g2); g5=OR(g2,g3); g6=AND(g0,g4); g7=OR(x0,g6); g8=OR(y1,g7); g9=AND(g5,g8)
+
+H1b dir core 0010/0111/1111/0110  NOT circuit {!(W&z)&(W|z)} W=z  gates 10 bound 10
+  g0=OR(x3,y0); g1=OR(x0,g0); g2=OR(y1,y2); g3=AND(g0,g1); g4=AND(x1,y3); g5=OR(x2,y2); g6=OR(x1,g3); g7=OR(g2,g4); g8=AND(g6,g7); g9=OR(g5,g8)
+
+H1b dir core 00111/01110/00010  NOT circuit {(!(W|y)&z)|((W|y)&x)} W=y  gates 10 bound 10
+  g0=OR(x1,y4); g1=OR(x0,g0); g2=OR(x0,y1); g3=AND(g1,g2); g4=AND(g0,g3); g5=OR(y3,g1); g6=AND(y2,g5); g7=OR(g4,g6); g8=OR(g6,g7); g9=OR(y3,g8)
+
+H1b dir core 0000/0010/0110/0111/0100  NOT circuit {(!(W|z)&z)|((W|x)&y)} W=x  gates 12 bound 12
+  g0=OR(x3,y1); g1=OR(x3,x4); g2=OR(x2,g1); g3=OR(x3,y2); g4=AND(x2,g3); g5=OR(y1,y3); g6=OR(g0,g4); g7=AND(g2,g5); g8=OR(y2,g7); g9=OR(x1,g6); g10=AND(g8,g9); g11=AND(g9,g10)
+
+H1b dir core 0000/0010/0111/1100/0100  NOT circuit {(!(W|x)&z)|(W&z)} W=z  gates 12 bound 12
+  g0=OR(x1,y1); g1=OR(x3,y2); g2=AND(x4,y1); g3=OR(x2,y0); g4=OR(y1,y3); g5=OR(g0,g3); g6=AND(g2,g5); g7=OR(g1,g6); g8=OR(g3,g7); g9=AND(g5,g8); g10=OR(g4,g7); g11=AND(g9,g10)
+
+H1b dir core 0000/0010/0111/1111/0110  NOT circuit {!((W&z)|x)&(W|z)} W=z  gates 12 bound 12
+  g0=OR(y1,y2); g1=AND(x1,y2); g2=OR(x2,g1); g3=OR(x3,g1); g4=OR(x4,g2); g5=OR(y2,g2); g6=AND(g0,g4); g7=AND(y1,g4); g8=AND(y3,g5); g9=OR(g7,g8); g10=OR(g6,g9); g11=OR(g3,g10)
+
+H1b dir core 00000/00111/01110/00010  NOT circuit {(!(W|z)&z)|((W|y)&x)} W=y  gates 12 bound 12
+  g0=AND(x2,y1); g1=OR(y4,g0); g2=AND(x3,y3); g3=OR(y2,y3); g4=OR(x1,y1); g5=OR(x1,g2); g6=OR(g1,g3); g7=AND(g3,g6); g8=OR(x2,g5); g9=AND(g6,g8); g10=OR(g4,g7); g11=AND(g9,g10)
+
+H1b dir core 00010/00111/01100/00100  NOT circuit {(!(W|y)&z)|(W&z)} W=z  gates 12 bound 12
+  g0=OR(x1,y2); g1=OR(x0,y1); g2=OR(x0,y4); g3=OR(y2,g2); g4=OR(x1,y0); g5=AND(g3,g4); g6=OR(x3,g5); g7=OR(g0,g1); g8=OR(x2,y3); g9=AND(g7,g8); g10=AND(g0,g6); g11=OR(g9,g10)
+
+H1b dir core 00010/00111/01111/00110  NOT circuit {!((W&z)|y)&(W|z)} W=z  gates 12 bound 12
+  g0=AND(x2,y1); g1=OR(x1,x2); g2=AND(y2,g1); g3=OR(y3,g0); g4=OR(x3,g3); g5=OR(g2,g4); g6=AND(g3,g5); g7=OR(y4,g4); g8=OR(g1,g6); g9=AND(g7,g8); g10=AND(y2,g5); g11=OR(g9,g10)
+
+H1b dir core 00010/01111/11100/00100  NOT circuit {(!W&z)|((W|y)&z)} W=z  gates 12 bound 12
+  g0=OR(x2,y3); g1=AND(x3,y2); g2=OR(y2,g0); g3=OR(x1,y0); g4=OR(g0,g1); g5=OR(x1,g4); g6=OR(y4,g2); g7=OR(x0,y1); g8=OR(y2,g3); g9=AND(g6,g8); g10=OR(g7,g9); g11=AND(g5,g10)
+
+H1b dir core 0010/0110/0111/1100/0100  NOT circuit {(!W&z)|((W|x)&z)} W=z  gates 12 bound 12
+  g0=OR(x1,x2); g1=AND(y2,g0); g2=AND(x3,y0); g3=OR(y1,g1); g4=AND(x2,y3); g5=OR(g3,g4); g6=OR(x0,g2); g7=OR(x3,x4); g8=OR(y2,g0); g9=OR(g5,g6); g10=OR(g7,g8); g11=AND(g9,g10)
+
+H1b dir core 0000/0010/0110/0111/1100/0100  NOT circuit {(!(W|x)&z)|((W|x)&z)} W=z  gates 14 bound 14
+  g0=OR(x4,y2); g1=OR(x4,x5); g2=OR(x2,y0); g3=OR(x3,g2); g4=AND(x1,g0); g5=AND(g0,g3); g6=AND(x3,y3); g7=OR(g1,g3); g8=OR(g4,g6); g9=AND(g7,g8); g10=OR(g5,g8); g11=AND(y1,g7); g12=OR(g9,g10); g13=OR(g11,g12)
+
+H1b dir core 00000/00010/00111/01100/00100  NOT circuit {(!(W|z)&z)|(W&z)} W=z  gates 14 bound 14
+  g0=OR(x3,y1); g1=AND(x3,y1); g2=AND(x2,y4); g3=OR(g0,g2); g4=AND(x2,y2); g5=OR(x4,y3); g6=OR(x1,x2); g7=AND(x3,g3); g8=OR(g2,g7); g9=OR(g4,g8); g10=OR(y2,g6); g11=OR(g5,g9); g12=AND(g10,g11); g13=OR(g1,g12)
+
+H1b dir core 00000/00010/00111/01111/00110  NOT circuit {!((W&z)|z)&(W|z)} W=z  gates 14 bound 14
+  g0=AND(x1,y3); g1=OR(x4,y4); g2=OR(g0,g1); g3=AND(x2,g2); g4=OR(y3,g3); g5=OR(y1,y2); g6=OR(y3,y4); g7=OR(g5,g6); g8=OR(x3,g2); g9=OR(x3,g4); g10=OR(y2,g9); g11=OR(x2,g8); g12=AND(g10,g11); g13=AND(g7,g12)
+
+H1b dir core 00000/00010/01111/11100/00100  NOT circuit {(!(W|x)&z)|((W|y)&z)} W=z  gates 14 bound 14
+  g0=OR(x3,y4); g1=OR(y0,y2); g2=OR(y3,g0); g3=OR(x2,g1); g4=OR(x1,g3); g5=OR(y3,g3); g6=AND(x4,g1); g7=OR(x2,g6); g8=AND(g4,g5); g9=OR(y1,y2); g10=OR(y1,g8); g11=AND(g2,g10); g12=AND(g7,g9); g13=OR(g11,g12)
+
+H1b dir core 000010/001111/011100/000100  NOT circuit {(!(W|y)&z)|((W|y)&z)} W=z  gates 14 bound 14
+  g0=AND(x3,y3); g1=AND(x1,y4); g2=AND(x1,y5); g3=AND(x2,y1); g4=OR(x1,x2); g5=OR(g2,g3); g6=AND(y3,g4); g7=AND(y2,g4); g8=AND(x0,y4); g9=OR(g1,g6); g10=OR(g5,g7); g11=OR(g0,g8); g12=OR(g9,g10); g13=OR(g11,g12)
+
+H1b dir core 00010/00100/01010/10100/00000  NOT circuit {((!W&z)|z)&(W|z)} W=z  gates 14 bound 14
+  g0=OR(x0,x2); g1=OR(x2,y2); g2=AND(x3,y0); g3=AND(y3,g0); g4=OR(y1,g2); g5=OR(g2,g3); g6=OR(x1,x3); g7=OR(g4,g5); g8=OR(g1,g5); g9=AND(g7,g8); g10=AND(g8,g9); g11=OR(g5,g10); g12=AND(g6,g8); g13=OR(g11,g12)
+
+H1b dir core 00010/00110/00111/01100/00100  NOT circuit {(!(W|y)&z)|((W|x)&z)} W=z  gates 14 bound 14
+  g0=OR(x3,y2); g1=AND(x3,y2); g2=OR(x4,y1); g3=AND(x0,y3); g4=OR(x2,g1); g5=OR(y3,g1); g6=AND(g0,g2); g7=OR(g0,g5); g8=OR(x1,g3); g9=AND(x2,y4); g10=OR(g4,g6); g11=OR(g7,g9); g12=OR(g8,g10); g13=AND(g11,g12)
+
+H1b dir core 00010/00110/01111/11100/00100  NOT circuit {(!W&z)|((W|z)&z)} W=z  gates 14 bound 14
+  g0=OR(y3,y4); g1=OR(x0,y2); g2=OR(x3,y3); g3=OR(y1,g1); g4=OR(g0,g3); g5=OR(x1,g3); g6=OR(x1,x4); g7=AND(g1,g6); g8=AND(g4,g7); g9=OR(y0,g5); g10=AND(x2,g4); g11=AND(g2,g9); g12=OR(g8,g11); g13=OR(g10,g12)
+
+H1b dir core 00000/00010/00110/00111/01100/00100  NOT circuit {(!(W|z)&z)|((W|x)&z)} W=z  gates 16 bound 16
+  g0=OR(x2,x3); g1=AND(x4,y2); g2=OR(y3,g0); g3=OR(x5,g1); g4=AND(y2,g0); g5=AND(y2,g3); g6=AND(x4,y1); g7=AND(x4,g6); g8=AND(y3,g0); g9=AND(x3,y4); g10=OR(g4,g9); g11=OR(g8,g10); g12=OR(g5,g7); g13=OR(x1,g11); g14=AND(g2,g13); g15=OR(g12,g14)
+
+H1b dir core 00000/00010/00110/01111/11100/00100  NOT circuit {(!(W|x)&z)|((W|z)&z)} W=z  gates 16 bound 16
+  g0=OR(y1,y4); g1=AND(x3,y2); g2=OR(x4,y3); g3=OR(g1,g2); g4=OR(y0,y1); g5=OR(x2,x4); g6=AND(x2,g2); g7=OR(x3,g6); g8=AND(g0,g7); g9=OR(x1,g4); g10=OR(g3,g8); g11=OR(g7,g9); g12=OR(x5,g5); g13=AND(g10,g11); g14=AND(y2,g12); g15=OR(g13,g14)
+
+H1b dir core 000000/000010/001111/011100/000100  NOT circuit {(!(W|z)&z)|((W|y)&z)} W=z  gates 16 bound 16
+  g0=OR(x1,x2); g1=OR(y2,y3); g2=OR(x0,y5); g3=AND(x4,y3); g4=AND(g1,g3); g5=OR(y4,g2); g6=OR(x2,y4); g7=OR(y1,g1); g8=OR(x3,y4); g9=AND(g0,g6); g10=AND(g7,g8); g11=OR(g1,g5); g12=AND(g9,g11); g13=AND(g6,g12); g14=OR(g4,g10); g15=OR(g13,g14)
+
+H1b dir core 000010/000110/001111/011100/000100  NOT circuit {(!(W|y)&z)|((W|z)&z)} W=z  gates 16 bound 16
+  g0=AND(x1,y3); g1=OR(x0,x1); g2=OR(y1,y3); g3=OR(y4,g0); g4=OR(y4,y5); g5=OR(y2,g4); g6=OR(x2,x4); g7=AND(x2,g5); g8=AND(g1,g3); g9=AND(x3,g2); g10=OR(g7,g8); g11=AND(y3,g6); g12=OR(g9,g11); g13=AND(x3,y2); g14=OR(g10,g12); g15=OR(g13,g14)
+
+H1b dir core 000000/000010/000110/001111/011100/000100  NOT circuit {(!(W|z)&z)|((W|z)&z)} W=z  gates 14 bound 18
+  g0=OR(x2,x3); g1=OR(g0,x4); g2=OR(g1,x5); g3=AND(y3,g2); g4=OR(x1,g0); g5=AND(y4,g4); g6=OR(x3,x4); g7=AND(y2,g6); g8=AND(x4,y1); g9=AND(x3,y5); g10=OR(g3,g5); g11=OR(g10,g7); g12=OR(g11,g8); g13=OR(g12,g9)
+
+H2 dir core 001/011/111  NOT circuit !{(W&y)|((W|x)&y)} W=x  gates 6 bound 6
+  g0=OR(x0,x2); g1=AND(x1,g0); g2=AND(x1,y1); g3=OR(y2,g2); g4=OR(x2,g1); g5=OR(g3,g4)
+
+H2 hook core 001/011/111  NOT circuit !{(W&y)|((W|x)&y)} W=x  gates 10 bound 10
+  g0=OR(x0,y1); g1=OR(T,g0); g2=OR(y1,p); g3=OR(x1,y0); g4=OR(p,g3); g5=OR(g1,g3); g6=AND(g4,g5); g7=OR(x2,y2); g8=AND(g2,g6); g9=OR(g7,g8)
+
+H2 dir core 000/001/011/111  NOT circuit !({(W&y)|((W|x)&y)}|x) W=x  gates 8 bound 8
+  g0=OR(y1,y2); g1=AND(x2,g0); g2=OR(x1,g1); g3=AND(y2,g2); g4=OR(x3,g3); g5=OR(g1,g4); g6=OR(g4,g5); g7=OR(g3,g6)
+
+H2 hook core 000/001/011/111  NOT circuit !({(W&y)|((W|x)&y)}|x) W=x  gates 12 bound 12
+  g0=OR(y1,p); g1=OR(x2,y0); g2=OR(x1,x2); g3=AND(g0,g1); g4=OR(T,g2); g5=OR(x3,g3); g6=OR(y1,g4); g7=AND(p,g6); g8=OR(p,g4); g9=AND(y2,g8); g10=OR(g5,g7); g11=OR(g9,g10)
+
+H2 dir core 0001/0011/0111  NOT circuit !({(W&y)|((W|x)&y)}|y) W=x  gates 8 bound 8
+  g0=OR(y1,y3); g1=AND(x2,y2); g2=AND(x1,y2); g3=OR(x2,g2); g4=OR(x1,g0); g5=OR(y3,g1); g6=AND(g3,g4); g7=OR(g5,g6)
+
+H2 hook core 0001/0011/0111  NOT circuit !({(W&y)|((W|x)&y)}|y) W=x  gates 12 bound 12
+  g0=OR(x1,x2); g1=AND(p,g0); g2=OR(x2,y2); g3=OR(y3,T); g4=OR(p,g2); g5=OR(g1,g3); g6=OR(y1,y2); g7=AND(g4,g6); g8=OR(p,g0); g9=OR(x0,g7); g10=AND(g8,g9); g11=OR(g5,g10)
+
+H2 dir core 001/011/101/111  NOT circuit !{((W|x)&y)|((W|x)&y)} W=x  gates 8 bound 8
+  g0=OR(x3,y2); g1=AND(x2,y2); g2=AND(x2,y0); g3=AND(x1,y1); g4=AND(g1,g2); g5=OR(g0,g3); g6=OR(g2,g5); g7=OR(g4,g6)
+
+H2 hook core 001/011/101/111  NOT circuit !{((W|x)&y)|((W|x)&y)} W=x  gates 12 bound 12
+  g0=OR(x0,T); g1=OR(x2,g0); g2=OR(y0,p); g3=OR(y1,g1); g4=OR(y0,g3); g5=AND(g2,g4); g6=OR(x1,g5); g7=OR(x2,y1); g8=OR(p,g7); g9=AND(g6,g8); g10=OR(x3,y2); g11=OR(g9,g10)
+
+H2 dir core 0011/0101/1111  NOT circuit !{((W|y)&x)|((W|y)&x)} W=y  gates 8 bound 8
+  g0=AND(x0,y2); g1=OR(y3,g0); g2=OR(x2,y1); g3=OR(x2,y2); g4=OR(g0,g3); g5=OR(x1,g4); g6=AND(g2,g5); g7=OR(g1,g6)
+
+H2 hook core 0011/0101/1111  NOT circuit !{((W|y)&x)|((W|y)&x)} W=y  gates 12 bound 12
+  g0=OR(x1,y2); g1=AND(p,g0); g2=OR(x0,y1); g3=AND(g0,g2); g4=OR(x2,g3); g5=OR(T,g2); g6=OR(y0,g5); g7=OR(g1,g6); g8=AND(p,g7); g9=AND(p,g8); g10=OR(y3,g4); g11=OR(g9,g10)
+
+H2 dir core 000/001/011/101/111  NOT circuit !({((W|x)&y)|((W|x)&y)}|x) W=x  gates 10 bound 10
+  g0=OR(x1,x3); g1=AND(x3,y0); g2=OR(x4,g1); g3=AND(x2,y1); g4=OR(y2,g3); g5=OR(x2,x3); g6=AND(y2,g0); g7=AND(g4,g5); g8=OR(g6,g7); g9=OR(g2,g8)
+
+H2 hook core 000/001/011/101/111  NOT circuit !({((W|x)&y)|((W|x)&y)}|x) W=x  gates 14 bound 14
+  g0=OR(x2,p); g1=AND(y1,g0); g2=OR(y2,g1); g3=OR(x1,x3); g4=OR(T,g3); g5=OR(y0,g2); g6=OR(x3,p); g7=AND(g5,g6); g8=OR(x2,g7); g9=OR(p,g7); g10=OR(g4,g8); g11=OR(g2,g9); g12=AND(g10,g11); g13=OR(x4,g12)
+
+H2 dir core 0000/0001/0011/0111  NOT circuit !({(W&y)|((W|x)&y)}|z) W=x  gates 10 bound 10
+  g0=OR(x1,y2); g1=OR(x3,g0); g2=AND(y1,g1); g3=OR(x2,x3); g4=AND(y3,g0); g5=OR(g0,g2); g6=OR(y3,g5); g7=AND(g1,g4); g8=AND(g3,g6); g9=OR(g7,g8)
+
+H2 hook core 0000/0001/0011/0111  NOT circuit !({(W&y)|((W|x)&y)}|z) W=x  gates 14 bound 14
+  g0=OR(y1,y2); g1=OR(x2,g0); g2=OR(x1,x3); g3=OR(x3,y3); g4=AND(g1,g3); g5=OR(g0,g2); g6=OR(y3,T); g7=OR(p,g4); g8=OR(x2,g6); g9=AND(g5,g7); g10=OR(g8,g9); g11=OR(y2,g2); g12=OR(g7,g11); g13=AND(g10,g12)
+
+H2 dir core 0000/0011/0101/1111  NOT circuit !({((W|y)&x)|((W|y)&x)}|x) W=y  gates 10 bound 10
+  g0=OR(x1,y1); g1=OR(x2,g0); g2=OR(x2,y1); g3=OR(x3,g1); g4=OR(g2,g3); g5=OR(x2,y2); g6=OR(x3,y3); g7=AND(g4,g6); g8=AND(g0,g5); g9=OR(g7,g8)
+
+H2 hook core 0000/0011/0101/1111  NOT circuit !({((W|y)&x)|((W|y)&x)}|x) W=y  gates 14 bound 14
+  g0=OR(x1,y0); g1=OR(y1,T); g2=AND(x1,y3); g3=OR(y3,g1); g4=OR(y2,g0); g5=AND(x1,y2); g6=OR(x3,g5); g7=AND(x2,g3); g8=OR(g2,g7); g9=OR(x2,g3); g10=OR(g4,g9); g11=AND(p,g10); g12=OR(g6,g8); g13=OR(g11,g12)
+
+H2 dir core 0001/0011/0101/0111  NOT circuit !({((W|x)&y)|((W|x)&y)}|y) W=x  gates 10 bound 10
+  g0=AND(x1,y2); g1=OR(x3,y0); g2=AND(x2,y1); g3=OR(g0,g2); g4=OR(y3,g3); g5=OR(y1,y2); g6=OR(g1,g4); g7=AND(g5,g6); g8=OR(g4,g7); g9=AND(g6,g8)
+
+H2 hook core 0001/0011/0101/0111  NOT circuit !({((W|x)&y)|((W|x)&y)}|y) W=x  gates 14 bound 14
+  g0=OR(x2,T); g1=OR(x0,x3); g2=OR(x3,p); g3=OR(y1,g2); g4=AND(x1,y2); g5=OR(y1,y2); g6=AND(g0,g3); g7=OR(g4,g6); g8=OR(y3,g7); g9=AND(g2,g5); g10=OR(x1,g1); g11=AND(p,g10); g12=OR(g8,g9); g13=OR(g11,g12)
+
+H2 dir core 00011/00101/01111  NOT circuit !({((W|y)&x)|((W|y)&x)}|y) W=y  gates 10 bound 10
+  g0=OR(x1,y1); g1=OR(y2,y4); g2=OR(x2,g1); g3=AND(g0,g2); g4=OR(x0,x2); g5=AND(y3,g4); g6=AND(x2,y2); g7=OR(g3,g5); g8=OR(g6,g7); g9=OR(y4,g8)
+
+H2 hook core 00011/00101/01111  NOT circuit !({((W|y)&x)|((W|y)&x)}|y) W=y  gates 14 bound 14
+  g0=OR(y2,y3); g1=OR(y1,g0); g2=OR(x0,y2); g3=OR(p,g2); g4=OR(y4,T); g5=OR(g1,g2); g6=AND(p,g5); g7=OR(x1,y3); g8=AND(g3,g7); g9=OR(g6,g8); g10=OR(g3,g5); g11=OR(x2,g9); g12=AND(g10,g11); g13=OR(g4,g12)
+
+H2 dir core 0000/0001/0011/0101/0111  NOT circuit !({((W|x)&y)|((W|x)&y)}|z) W=x  gates 12 bound 12
+  g0=OR(x2,x4); g1=OR(y1,g0); g2=OR(y3,g1); g3=OR(x1,g0); g4=OR(x3,y2); g5=OR(x3,y3); g6=OR(y1,g5); g7=OR(x4,g5); g8=AND(g3,g6); g9=AND(g7,g8); g10=OR(g4,g9); g11=AND(g2,g10)
+
+H2 hook core 0000/0001/0011/0101/0111  NOT circuit !({((W|x)&y)|((W|x)&y)}|z) W=x  gates 16 bound 16
+  g0=OR(x3,y2); g1=OR(x4,g0); g2=AND(y3,g1); g3=OR(x4,y3); g4=OR(T,g2); g5=OR(x1,g4); g6=OR(g0,g5); g7=AND(p,g3); g8=OR(p,g3); g9=OR(x2,y1); g10=AND(g6,g9); g11=OR(g6,g7); g12=OR(g9,g11); g13=AND(g8,g12); g14=AND(g0,g10); g15=OR(g13,g14)
+
+H2 dir core 00000/00011/00101/01111  NOT circuit !({((W|y)&x)|((W|y)&x)}|z) W=y  gates 12 bound 12
+  g0=OR(x2,y1); g1=AND(x2,y4); g2=OR(x1,y2); g3=OR(y2,g0); g4=AND(x3,g3); g5=OR(x3,g1); g6=AND(x2,g3); g7=OR(g4,g6); g8=OR(y3,y4); g9=OR(g2,g5); g10=OR(g7,g8); g11=AND(g9,g10)
+
+H2 hook core 00000/00011/00101/01111  NOT circuit !({((W|y)&x)|((W|y)&x)}|z) W=y  gates 16 bound 16
+  g0=OR(x1,y2); g1=OR(y4,g0); g2=OR(x1,x3); g3=OR(x2,y3); g4=OR(x1,y1); g5=OR(T,g2); g6=OR(x3,p); g7=AND(g1,g6); g8=AND(p,g5); g9=OR(y4,g6); g10=OR(g4,g8); g11=AND(g9,g10); g12=OR(g3,g7); g13=OR(g1,g9); g14=AND(g12,g13); g15=OR(g11,g14)
+
+H2 dir core 00111/01111/11001/11011/11111  NOT circuit !{(W&z)|((W|z)&z)} W=z  gates 14 bound 14
+  g0=OR(x0,y0); g1=OR(y4,g0); g2=AND(x1,y1); g3=OR(x4,g2); g4=OR(y1,g1); g5=OR(y2,y3); g6=OR(y3,g4); g7=OR(x1,g4); g8=OR(x2,g5); g9=AND(g7,g8); g10=AND(x3,g6); g11=OR(g9,g10); g12=OR(y4,g3); g13=OR(g11,g12)
+
+H2 dir core 00000/00111/01111/11001/11011/11111  NOT circuit !({(W&z)|((W|z)&z)}|x) W=z  gates 16 bound 16
+  g0=OR(y2,y3); g1=OR(y0,y4); g2=OR(y4,g0); g3=AND(x4,y1); g4=OR(x1,x2); g5=AND(x3,g1); g6=OR(x3,g3); g7=OR(g1,g6); g8=OR(y3,g7); g9=OR(x2,g8); g10=OR(x4,y1); g11=OR(x5,g5); g12=AND(g9,g10); g13=OR(g11,g12); g14=AND(g2,g4); g15=OR(g13,g14)
+
+H2 hook core 00000/00111/01111/11001/11011/11111  NOT circuit !({(W&z)|((W|z)&z)}|x) W=z  gates 20 bound 20
+  g0=OR(x5,y2); g1=AND(x1,y4); g2=OR(x4,g1); g3=OR(y1,y4); g4=AND(x2,g3); g5=OR(x5,T); g6=OR(x3,y3); g7=OR(x1,y0); g8=OR(g2,g6); g9=AND(x4,g6); g10=OR(g3,g5); g11=OR(x2,g10); g12=OR(g0,g8); g13=OR(p,g4); g14=OR(g12,g13); g15=OR(g7,g11); g16=OR(g9,g15); g17=AND(p,g12); g18=AND(g14,g16); g19=OR(g17,g18)
+
+H2 dir core 000111/001111/011001/011011/011111  NOT circuit !({(W&z)|((W|z)&z)}|y) W=z  gates 16 bound 16
+  g0=AND(x3,y4); g1=OR(x0,x4); g2=OR(x2,y5); g3=OR(y2,g0); g4=OR(y1,g3); g5=OR(y5,g1); g6=OR(y3,g2); g7=AND(x4,g4); g8=AND(x1,y2); g9=OR(x1,g5); g10=OR(g4,g9); g11=OR(y4,g6); g12=OR(x3,g8); g13=OR(g11,g12); g14=AND(g10,g13); g15=OR(g7,g14)
+
+H2 hook core 000111/001111/011001/011011/011111  NOT circuit !({(W&z)|((W|z)&z)}|y) W=z  gates 20 bound 20
+  g0=OR(x3,y5); g1=OR(x2,p); g2=OR(y1,y5); g3=OR(y2,g2); g4=OR(y4,g0); g5=OR(y3,g4); g6=OR(g1,g5); g7=AND(x3,y4); g8=OR(x4,g6); g9=OR(x2,g5); g10=OR(T,g9); g11=OR(x0,g3); g12=OR(y2,g6); g13=OR(p,g7); g14=AND(g10,g13); g15=AND(g8,g11); g16=OR(x1,x4); g17=AND(g12,g16); g18=OR(g14,g15); g19=OR(g17,g18)
+
+H2 dir core 00111/01111/10111/11001/11011/11111  NOT circuit !{((W|z)&z)|((W|x)&z)} W=z  gates 16 bound 16
+  g0=OR(x3,y3); g1=OR(x1,y0); g2=AND(x2,g1); g3=OR(x5,y4); g4=OR(x0,g2); g5=AND(x4,y3); g6=OR(g3,g5); g7=OR(g1,g4); g8=OR(x2,y1); g9=AND(g1,g8); g10=OR(x4,g0); g11=OR(y2,g10); g12=OR(g7,g8); g13=OR(g6,g9); g14=AND(g11,g12); g15=OR(g13,g14)
+
+H2 dir core 001111/010111/111001/111011/111111  NOT circuit !{((W|z)&z)|((W|y)&z)} W=z  gates 16 bound 16
+  g0=AND(x3,y4); g1=OR(x0,y1); g2=OR(x2,g1); g3=OR(x4,y5); g4=OR(g0,g3); g5=OR(x3,y3); g6=OR(x2,g5); g7=OR(y4,g6); g8=OR(g2,g7); g9=AND(g1,g7); g10=OR(x1,y2); g11=AND(g8,g10); g12=OR(g4,g9); g13=AND(y0,g6); g14=OR(g11,g13); g15=OR(g12,g14)
+
+H2 dir core 000000/000111/001111/011001/011011/011111  NOT circuit !({(W&z)|((W|z)&z)}|z) W=z  gates 18 bound 18
+  g0=AND(x3,y4); g1=OR(x1,x2); g2=OR(y2,g0); g3=OR(y2,g1); g4=OR(y1,g3); g5=AND(x2,g2); g6=OR(y3,g5); g7=OR(y5,g4); g8=OR(y4,y5); g9=OR(g6,g8); g10=OR(x5,g4); g11=OR(g8,g10); g12=OR(x3,x5); g13=AND(x4,g11); g14=AND(g7,g12); g15=AND(g9,g10); g16=OR(g14,g15); g17=OR(g13,g16)
+
+const hook core 1  NOT circuit 1  gates 2 bound 2
+  g0=OR(x0,y0); g1=OR(T,g0)
+
+tree hook core 0/1  NOT circuit !x  gates 4 bound 4
+  g0=OR(x1,y0); g1=OR(T,g0); g2=OR(x1,p); g3=AND(g1,g2)
+
+tree hook core 01  NOT circuit !y  gates 4 bound 4
+  g0=OR(x0,T); g1=OR(y1,g0); g2=OR(y1,p); g3=AND(g1,g2)
+
+tree hook core 00/01  NOT circuit !z  gates 6 bound 6
+  g0=OR(x1,T); g1=AND(y1,g0); g2=OR(y1,g0); g3=AND(g1,g2); g4=AND(p,g2); g5=OR(g3,g4)
+
+tree hook core 10/11  NOT circuit (!x|y)  gates 6 bound 6
+  g0=AND(y1,p); g1=OR(x1,T); g2=AND(x1,p); g3=OR(y0,g0); g4=OR(g1,g2); g5=OR(g3,g4)
+
+tree hook core 11/01  NOT circuit (!y|x)  gates 6 bound 6
+  g0=OR(x0,y1); g1=OR(x1,T); g2=AND(y0,g0); g3=AND(p,g1); g4=OR(g0,g3); g5=OR(g2,g4)
+
+tree hook core 00/11/01  NOT circuit (!z|x)  gates 8 bound 8
+  g0=OR(x2,T); g1=AND(x2,y1); g2=OR(y1,g0); g3=OR(p,g1); g4=AND(p,g2); g5=OR(x1,g4); g6=AND(g2,g3); g7=OR(g5,g6)
+
+tree hook core 010/011  NOT circuit (!z|y)  gates 8 bound 8
+  g0=OR(x1,y2); g1=OR(T,g0); g2=OR(y1,p); g3=AND(x1,y2); g4=OR(y1,g0); g5=OR(g1,g4); g6=OR(g2,g3); g7=AND(g5,g6)
+
+tree dir core 010/111/011  NOT circuit (!z|z)  gates 6 bound 6
+  g0=AND(x1,y2); g1=OR(x1,y2); g2=OR(x2,y0); g3=AND(g1,g2); g4=OR(y1,g0); g5=OR(g3,g4)
+
+tree hook core 010/111/011  NOT circuit (!z|z)  gates 10 bound 10
+  g0=OR(y1,p); g1=OR(x1,g0); g2=OR(x1,T); g3=OR(x2,g1); g4=OR(y2,g2); g5=AND(g1,g3); g6=OR(x2,y1); g7=AND(g3,g4); g8=AND(g5,g6); g9=OR(g7,g8)

@@ -1,0 +1,49 @@
+ROW 000/000/000 m 0 c 0 slit 0
+ROW 000/000/100 m 1 c 1 slit 1
+ROW 000/000/110 m 2 c 2 slit 1
+ROW 000/000/111 m 0 c 0 slit 0
+ROW 000/100/100 m 2 c 2 slit 1
+ROW 000/100/010 m 3 c 3 slit 3
+ROW 000/100/110 m 4 c 4 slit 3
+ROW 000/100/011 m 4 c 4 slit 3
+ROW 000/100/111 m 2 c 2 slit 2
+ROW 000/110/110 m 3 c 2 slit 1
+TIGHT 000/110/110 m 3 slit 1
+ROW 100/110/110 m 3 c 3 slit 2
+ROW 000/110/101 m 5 c 5 slit 3
+TIGHT 000/110/101 m 5 slit 3
+ROW 000/110/111 m 3 c 3 slit 2
+ROW 000/111/111 m 1 c 1 slit 0
+ROW 100/100/100 m 0 c 0 slit 0
+ROW 100/011/111 m 5 c 5 slit 3
+TIGHT 100/011/111 m 5 slit 3
+ROW 100/010/110 m 5 c 5 slit 3
+TIGHT 100/010/110 m 5 slit 3
+ROW 100/100/010 m 4 c 4 slit 3
+ROW 100/111/111 m 2 c 2 slit 1
+ROW 100/100/110 m 2 c 2 slit 2
+ROW 110/110/110 m 1 c 1 slit 0
+ROW 100/110/101 m 4 c 4 slit 3
+ROW 100/100/011 m 5 c 4 slit 3
+TIGHT 100/100/011 m 5 slit 3
+ROW 100/010/001 m 5 c 5 slit 5
+ROW 100/100/111 m 1 c 1 slit 1
+ROW 110/110/101 m 5 c 5 slit 3
+TIGHT 110/110/101 m 5 slit 3
+ROW 110/110/111 m 2 c 2 slit 1
+ROW 100/110/111 m 3 c 3 slit 3
+ROW 100/011/011 m 5 c 4 slit 3
+TIGHT 100/011/011 m 5 slit 3
+ROW 110/101/111 m 5 c 4 slit 3
+TIGHT 110/101/111 m 5 slit 3
+ROW 110/111/111 m 3 c 2 slit 1
+TIGHT 110/111/111 m 3 slit 1
+ROW 111/111/111 m 2 c 2 slit 0
+TIGHT 111/111/111 m 2 slit 0
+ROW 100/010/111 m 4 c 4 slit 3
+ROW 100/010/101 m 6 c 6 slit 5
+ROW 100/110/011 m 7 c 6 slit 5
+TIGHT 100/110/011 m 7 slit 5
+ROW 110/101/011 m 7 c 6 slit 5
+TIGHT 110/101/011 m 7 slit 5
+STAT 3 3 {'ok': 36, 'fail': 0, 'tight': 12}

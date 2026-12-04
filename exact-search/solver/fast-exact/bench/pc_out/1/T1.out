@@ -1,0 +1,1 @@
+ONE	c	5	0,2,1,3,4	exact	10	1.59	g0=AND(x1,y1);g1=OR(x1,y1);g2=AND(x4,y4);g3=OR(x2,y2);g4=OR(g3,g2);g5=NOT(g1);g6=AND(g4,g5);g7=OR(x0,y0);g8=OR(g7,g0);g9=OR(g8,g6)
