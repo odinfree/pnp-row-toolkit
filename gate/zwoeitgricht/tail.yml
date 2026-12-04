@@ -1,0 +1,16 @@
+
+      - name: hubtiming verdict (measurement only)
+        if: always()
+        env:
+          CODE: ${{ steps.run.outputs.code }}
+          RAN: ${{ steps.run.outcome }}
+        run: |
+          export PATH=/usr/bin:/bin
+          set -u
+          clean() { tr -cd 'A-Za-z0-9 _.:,()=+/%-' | cut -c1-240; }
+          last=$(tail -n 1 "$RUNNER_TEMP/checker.out" 2>/dev/null | clean)
+          echo "HUBTIMING code=${CODE:-none} ran=${RAN:-none} last=${last:-none}"
+          tail -n 8 "$RUNNER_TEMP/checker.err" 2>/dev/null | clean | sed 's/^/HUBTIMING err: /'
+          cat "$RUNNER_TEMP/sampler/markers" 2>/dev/null | clean | sed 's/^/HUBTIMING marker: /'
+          case "$last" in ACCEPTED*) [ "${CODE:-}" = 0 ] && { echo "HUBTIMING RESULT: ACCEPTED"; exit 0; } ;; esac
+          echo "HUBTIMING RESULT: NOT ACCEPTED (code ${CODE:-none})"; exit 1

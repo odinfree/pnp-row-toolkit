@@ -1,0 +1,75 @@
+# pnp-row-toolkit: this workflow is a MODIFIED copy of open-goat/pequalnp-proofs .github/workflows/authoritative.yml
+# (Apache-2.0; see LICENSE and NOTICE at the toolkit root). Modifications are listed in the next comment block.
+# The hub file changes over time: re-cut the middle part from the current hub file before you rely on it
+# (zwoeitgricht.sh refuses to launch when the hub file's blob differs from AUTH_BLOB).
+# HUBTIMING (measurement only; never evidence, never a verdict that counts). A push-triggered copy of the
+# check job of open-goat/pequalnp-proofs .github/workflows/authoritative.yml (at BASE_SHA below), run in our own fork
+# to time a file on the hub's own runner and checker. Everything from "THE PREPARED BASE" through the end of the step
+# "Run the BASE checker on the file" is BYTE-IDENTICAL to the hub file. Replaced, because this is no pull request:
+# the pull request read and download (the file and the desk row come from this branch; the row is the desk's record
+# of the step, trimmed), and the base checkout names the hub repository at a pinned commit. No secrets are used.
+name: hubtiming
+
+on:
+  push:
+    branches: ['hubtiming/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hubtiming-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      KIND: ''
+      CORES: ''
+      POOL: ''
+      API: https://api.github.com
+      W: /opt/pnp
+      HUB_REPO: open-goat/pequalnp-proofs
+      BASE_SHA: __BASE_SHA__
+      ELAN_VERSION: v4.4.0
+      ELAN_SHA256: 0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2
+    steps:
+      - name: Read this branch's target (outside W) and put the file in as data
+        run: |
+          set -eu
+          ( umask 077; : > "$RUNNER_TEMP/steps.log" ); chmod 600 "$RUNNER_TEMP/steps.log"
+          exec > >(tee -a "$RUNNER_TEMP/steps.log") 2>&1
+          M="$RUNNER_TEMP/mine"
+          git init -q "$M"
+          git -C "$M" remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          GIT_TERMINAL_PROMPT=0 git -C "$M" fetch -q --no-tags --depth 1 origin "$GITHUB_SHA"
+          git -C "$M" checkout -q --detach FETCH_HEAD
+          gap=$(sed -n 's/^GAP=//p' "$M/hubtiming/target.env")
+          file=$(sed -n 's/^FILE=//p' "$M/hubtiming/target.env")
+          want=$(sed -n 's/^SHA256=//p' "$M/hubtiming/target.env")
+          printf '%s' "$gap" | grep -Eqx 'L-[a-z0-9]+(-[a-z0-9]+)*' || { echo "REFUSED: gap"; exit 1; }
+          [[ "$file" =~ ^lean/PEqualNP/Outside/[A-Za-z0-9_]+\.lean$ ]] || { echo "REFUSED: file"; exit 1; }
+          echo "GAP=$gap" >> "$GITHUB_ENV"
+          sudo mkdir -p "$W" && sudo chown "$(id -u):$(id -g)" "$W"
+          mkdir -p "$W/in" "$W/api"
+          install -m 0644 "$M/hubtiming/$(basename "$file")" "$W/in/proof.lean"
+          [ "$(wc -c < "$W/in/proof.lean")" -le 524288 ] || { echo "REFUSED: the file is larger than 512 KiB"; exit 1; }
+          [ "$(sha256sum "$W/in/proof.lean" | cut -d' ' -f1)" = "$want" ] || { echo "REFUSED: sha256 mismatch"; exit 1; }
+          printf '%s\n' "$file" > "$W/in/pr.file"
+          install -m 0600 "$M/hubtiming/gaps.json" "$RUNNER_TEMP/gaps.json"
+          echo "hubtiming target: $gap $file sha256 $want"
+
+      - name: Check out the BASE only (plain git, no stored credentials)
+        run: |
+          set -eu
+          git init -q "$W/base"
+          git -C "$W/base" remote add origin "https://github.com/${HUB_REPO}.git"
+          git -C "$W/base" sparse-checkout set --no-cone '/*' '!/lean/PEqualNP/Outside/'
+          GIT_TERMINAL_PROMPT=0 git -C "$W/base" fetch -q --no-tags --depth 1 --filter=blob:none origin "$BASE_SHA"
+          git -C "$W/base" checkout -q --detach FETCH_HEAD
+          [ "$(git -C "$W/base" rev-parse HEAD)" = "$BASE_SHA" ]
+          [ ! -e "$W/base/lean/PEqualNP/Outside" ] || { echo "FAULT: the sparse base checkout holds the outside folder"; exit 1; }
+          echo "base commit: $BASE_SHA of $HUB_REPO (sparse: the outside folder is not checked out)"
+

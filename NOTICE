@@ -1,0 +1,16 @@
+pnp-row-toolkit
+Copyright 2026 the odinfree campaign (GitHub: odinfree) and the contributors named in HISTORY.md
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes and builds on work from the pequalnp-proofs hub (https://github.com/open-goat/pequalnp-proofs),
+licensed under the Apache License, Version 2.0:
+
+  * The hub's checker workflow .github/workflows/authoritative.yml: gate/zwoeitgricht/hubtiming.yml is a modified
+    copy (the pull-request read is replaced by reading the file and the row record from a pushed branch; header and
+    verdict step added; the checker steps are byte-identical to the hub file at the pinned commit named in it).
+  * The hub's tools (tools/check-lean.mjs, tools/outside-read.py, .github/scripts/outside-guard.mjs) are called from
+    your own hub checkout; they are not copied here.
+
+Modifications: every file that changed from the version used in the campaign says so in its header ("GENERALISED
+copy", "NEW", "verbatim", "reference copy").
