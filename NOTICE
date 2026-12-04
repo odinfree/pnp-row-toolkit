@@ -12,5 +12,8 @@ licensed under the Apache License, Version 2.0:
   * The hub's tools (tools/check-lean.mjs, tools/outside-read.py, .github/scripts/outside-guard.mjs) are called from
     your own hub checkout; they are not copied here.
 
+exact-search/ and negative-results/exact-search-findings.md: contributed by Leg0shii (GitHub), under the Apache
+License, Version 2.0.
+
 Modifications: every file that changed from the version used in the campaign says so in its header ("GENERALISED
 copy", "NEW", "verbatim", "reference copy").

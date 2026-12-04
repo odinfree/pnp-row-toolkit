@@ -4,7 +4,8 @@ Machine as in pc-scaling.md (Ryzen 9 5900XT, WSL2 with 24 logical CPUs = 12 core
 Binary: rust/exact at commit 3376630 (round 5), `cargo build --release` with the package setting
 `target-cpu=x86-64-v3`, all defaults (JOBS_PER_THREAD=16, DON_MINSLACK=2). Run: `bash bench/pc20.sh "1 4 8 16 20 24"`
 (one run per cell, wall time from bash `time`), plus k = 13 at 24 threads and a 3-run tuning sweep (below).
-Raw data: pc_out/ (summary.tsv, per-run .out/.err, sweep3.tsv).
+The raw outputs (pc_out/: summary.tsv, per-run .out/.err, sweep3.tsv) are not included; they are available on
+request. The tables below and pc/scale.tsv carry the numbers.
 
 ## Wall time (s), round 5, and factor against round 4 at the same thread count
 

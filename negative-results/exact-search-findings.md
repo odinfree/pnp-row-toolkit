@@ -10,11 +10,20 @@ look. Table numbers are the desk's decimal numbers, with the hex we passed to th
 Question: do the six-input units of the form "an optimal N-gate circuit with depth at most D" (or "with at most one
 NOT") have a circuit that meets every condition?
 
-Answer: no, for all 22 we checked. The depth-capped ones need one more level than stated; the one-NOT ones need a
-second NOT.
+Answer: no, for all 40 we ran (listed below). Where we relaxed the cap by one, the depth-capped ones needed one
+more level than stated and the one-NOT ones a second NOT.
 
-- Units (the IDs we kept): depth cap 135919, 135923, 135924, 135925, 135928, 135929, 135930, 135931, 135938, 135951,
-  135956, 135965; one-NOT cap 135856, 135866, 135878, 135899.
+- UNSAT in both encodings of the PC batch (symmetry-reduced, and `--plain`: no symmetry breaking, unused gates
+  allowed), 23 units: depth cap 4: 135919, 135923, 135924, 135929, 135932, 135934, 135935, 135937, 135938,
+  135940, 135941, 135965, 135966; depth cap 5: 135930, 135931; one-NOT cap: 135856, 135863, 135864, 135866,
+  135867, 135868, 135872, 135899.
+- UNSAT in the symmetry-reduced encoding only (the plain run was not made), 16 units: depth cap 4: 135925,
+  135928, 135954, 135956, 135957, 135959, 135960; depth cap 5: 135942, 135943, 135944, 135946, 135950, 135951,
+  135952, 135953, 135967.
+- From the sat6b.py runs only: 135878 (one-NOT cap).
+- The PC batch used [sat6x.py](../exact-search/sixinput/sat6x.py) (CaDiCaL 1.9.5 via python-sat, on top of
+  ../exact-search/solver/satx) with the cap as a constraint; every SAT model it reports is re-evaluated on all
+  64 rows with depth and NOT count re-checked.
 - Method: [sat6b.py](../exact-search/sixinput/) (python-sat), exact synthesis with the cap as a constraint, no
   symmetry breaking and dangling gates allowed (`SB=0`), so "UNSAT at k = N" covers every size up to N. Two
   encodings agreed on 135866, 135878, 135899.
